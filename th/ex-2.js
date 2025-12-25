@@ -13,7 +13,24 @@
 */
 
 // Start coding here
+function updateStudentScore(studentsInfo,targetStudent,addScore) {
+    let left = 0;
+    let right = studentsInfo.length - 1
 
+    while (left<=right) {
+        let mid = Math.floor((left+right)/2)
+        if(studentsInfo[mid].name === targetStudent){
+            let sumscore = studentsInfo[mid].score + addScore
+            return `${studentsInfo[mid].name} score is now ${sumscore}`
+        }else if(studentsInfo[mid].name < targetStudent){
+            left = mid + 1
+        }else {
+            right = mid -1
+        }
+        
+    }
+    return `Not found ${targetStudent} on the list`
+}
 const studentsInfo = [
   { name: "Alice", age: 14, classNumber: 8, score: 70 },
   { name: "Bob", age: 13, classNumber: 7, score: 65 },
